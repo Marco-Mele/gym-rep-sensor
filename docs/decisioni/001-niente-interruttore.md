@@ -28,16 +28,16 @@ batteria quasi scarica.
 
 ## Autonomia (stime, non misure)
 
-La cella è dichiarata da 150 mAh, ma con 2 mm di spessore confermati sarebbero circa 600 Wh/L,
-contro i 272 Wh/L della cella da 150 mAh prevista nel brief (4 x 17 x 30 mm). La capacità reale è
-quindi probabilmente più bassa: in proporzione al volume, circa 70 mAh. Fino a una misura di
-scarica, i conti prudenti sono quelli della colonna da 70 mAh.
+La cella è dichiarata da 150 mAh e misura 3 x 22 x 21 mm, protezione compresa: sarebbero circa
+400 Wh/L, contro i 272 Wh/L della cella da 150 mAh prevista nel brief (4 x 17 x 30 mm).
+La capacità reale potrebbe quindi essere più bassa: in proporzione al volume, circa 100 mAh.
+Fino a una misura di scarica, i conti prudenti sono quelli della colonna da 100 mAh.
 
-| Caso | Corrente ipotizzata | Con 150 mAh | Con 70 mAh |
+| Caso | Corrente ipotizzata | Con 150 mAh | Con 100 mAh |
 |---|---|---|---|
-| Attesa | 30 µA | circa 210 giorni | circa 95 giorni |
-| Risveglio con il movimento (scartato) | 180 µA, misura di un utente sul forum Seeed [2] | circa 35 giorni | circa 16 giorni |
-| Attivo, caso peggiore | 40 mA | circa 3,7 ore | circa 1,7 ore |
+| Attesa | 30 µA | circa 210 giorni | circa 140 giorni |
+| Risveglio con il movimento (scartato) | 180 µA, misura di un utente sul forum Seeed [2] | circa 35 giorni | circa 23 giorni |
+| Attivo, caso peggiore | 40 mA | circa 3,7 ore | circa 2,5 ore |
 
 I 30 µA valgono solo se il firmware spegne IMU, microfono, LED e flash QSPI.
 
@@ -48,7 +48,7 @@ I 30 µA valgono solo se il firmware spegne IMU, microfono, LED e flash QSPI.
 - Il case si accorcia di circa 6 mm e la batteria resta sempre collegata, quindi si ricarica
   appena si inserisce il cavo.
 - Durante il montaggio la batteria si salda **per ultima**: da quel momento la scheda è alimentata.
-- La ricarica a circa 50 mA [3] va bene in entrambi i casi (0,3C con 150 mAh, 0,7C con 70 mAh).
+- La ricarica a circa 50 mA [3] va bene in entrambi i casi (0,3C con 150 mAh, 0,5C con 100 mAh).
   Non attivare i 100 mA finché la capacità non è verificata.
 
 ## Fonti

@@ -1,4 +1,4 @@
-"""Case v2 del sensore di ripetizioni: batteria 2 x 22 x 21 mm, senza interruttore.
+"""Case v2 del sensore di ripetizioni: batteria 3 x 22 x 21 mm, senza interruttore.
 
 Script per Autodesk Fusion: crea un documento nuovo e modella l'assieme.
 Per cambiare una misura si modifica la sezione PARAMETRI e si rilancia.
@@ -10,8 +10,8 @@ import adsk.core
 import adsk.fusion
 
 # ---------------------------------------------------------------- PARAMETRI
-# Batteria (misure fornite: spessore 2, larghezza 22, altezza 21)
-BAT_T, BAT_W, BAT_L = 2.0, 22.0, 21.0
+# Batteria (misure fornite: spessore 3, larghezza 22, altezza 21)
+BAT_T, BAT_W, BAT_L = 3.0, 22.0, 21.0
 BAT_GIOCO_Y = 0.4        # per lato
 BAT_GIOCO_X = 0.55       # verso il labbro lato USB
 BAT_GIOCO_Z = 0.6        # rigonfiamento della cella + biadesivo in schiuma
@@ -152,7 +152,7 @@ def xiao(root):
 
 
 def batteria(root):
-    c = componente(root, 'LiPo 2x22x21')
+    c = componente(root, 'LiPo 3x22x21')
     scatola(c, 'Cella', X_BAT0, X_BAT1, -BAT_W / 2, BAT_W / 2, Z_BAT0, Z_BAT1)
 
 

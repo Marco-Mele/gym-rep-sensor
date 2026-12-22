@@ -7,14 +7,14 @@ Pensato per una LiPo da 4 x 17 x 30 mm e un interruttore a slitta C&K OS102011MS
 
 ## v2
 
-Per una LiPo da **2 x 22 x 21 mm** e senza interruttore
+Per una LiPo da **3 x 22 x 21 mm** e senza interruttore
 ([decisione 001](../docs/decisioni/001-niente-interruttore.md)).
 
 | | v1 | v2 |
 |---|---|---|
 | Lunghezza | 35,7 mm | 29,2 mm |
 | Larghezza | 22,4 mm | 25,6 mm |
-| Spessore del case | 13,4 mm | 11,4 mm |
+| Spessore del case | 13,4 mm | 12,4 mm |
 | Clip | +3,0 mm | +2,7 mm |
 
 ![Case v2 senza coperchio](../docs/img/v2_senza_coperchio.png)
@@ -23,8 +23,8 @@ Per una LiPo da **2 x 22 x 21 mm** e senza interruttore
   2,55 mm per i fili dal lato opposto, 0,6 mm in spessore (rigonfiamento e biadesivo).
 - **Batteria:** le misure comprendono il circuito di protezione; i fili escono da un lato da 22 mm,
   rivolto dalla parte opposta alla USB.
-- **Spessore:** 2 mm confermati. Per una cella diversa si cambia `BAT_T`: con 4,0 il case diventa
-  spesso 13,4 mm (variante controllata in Fusion, senza interferenze).
+- **Spessore:** 3 mm. Per una cella diversa si cambia `BAT_T` in `case_v2.py`: lo spessore del case
+  segue (BAT_T + 9,4 mm).
 - **Battuta del PCB:** due spalle dietro la scheda reggono la spinta quando si inserisce il cavo.
 - **Coperchio:** foro per il reset e finestra da 0,4 mm sopra i LED. Le due posizioni sono ricavate
   da una foto di Seeed (± 0,3 mm): da verificare sulla scheda.
