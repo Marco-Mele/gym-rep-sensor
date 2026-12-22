@@ -21,6 +21,11 @@ Per una LiPo da **2 x 22 x 21 mm** e senza interruttore
 
 - **Giochi della batteria:** 0,4 mm per lato in larghezza, 0,55 mm verso la USB,
   2,55 mm per i fili dal lato opposto, 0,6 mm in spessore (rigonfiamento e biadesivo).
+- **Batteria:** le misure comprendono il circuito di protezione; i fili escono da un lato da 22 mm,
+  rivolto dalla parte opposta alla USB.
+- **Spessore da ricontrollare al calibro prima di stampare:** 150 mAh in 2 mm sono poco credibili
+  (vedi la decisione 001). Se la cella è da 4 mm basta mettere `BAT_T = 4.0`: il case diventa
+  spesso 13,4 mm.
 - **Battuta del PCB:** due spalle dietro la scheda reggono la spinta quando si inserisce il cavo.
 - **Coperchio:** foro per il reset e finestra da 0,4 mm sopra i LED. Le due posizioni sono ricavate
   da una foto di Seeed (± 0,3 mm): da verificare sulla scheda.
