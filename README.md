@@ -11,7 +11,7 @@ In seguito stimerà velocità e perdita di velocità nella serie (velocity-based
 ## Stato
 
 - [x] Brief e scelta dei componenti: [docs/progetto.md](docs/progetto.md)
-- [x] Case v1
+- [x] Case v1, poi v2 per la batteria definitiva: [cad/README.md](cad/README.md)
 - [ ] Stampa di prova del telaio
 - [ ] Primo test della scheda: lettura dell'IMU via USB
 - [ ] Registrazione di serie reali e conteggio in Python

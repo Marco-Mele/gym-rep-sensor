@@ -31,3 +31,13 @@ Per una LiPo da **2 x 22 x 21 mm** e senza interruttore
 
 In Fusion: *Utilità > Script e componenti aggiuntivi*, eseguire `case_v2.py` e poi `esporta.py`.
 Le misure si cambiano nella sezione PARAMETRI di `case_v2.py`.
+
+### Stampa (PETG)
+
+| File | Orientamento |
+|---|---|
+| `v2/telaio.stl` | Capovolto, faccia del coperchio sul piatto |
+| `v2/coperchio.stl` | Capovolto, faccia esterna sul piatto; meglio in PETG traslucido per i LED |
+| `v2/fondo_clip.stl` | Sul fianco, così la clip flette nel piano degli strati |
+
+Stampare **prima solo il telaio** e provarci dentro scheda e batteria.
