@@ -17,3 +17,7 @@ In seguito stimerà velocità e perdita di velocità nella serie (velocity-based
 - [ ] Registrazione di serie reali e conteggio in Python
 - [ ] Firmware: conteggio a bordo, BLE, risparmio energetico
 - [ ] App per il telefono
+
+## Licenza
+
+[MIT](LICENSE)
