@@ -28,10 +28,10 @@ batteria quasi scarica.
 
 ## Autonomia (stime, non misure)
 
-La cella è dichiarata da 150 mAh. Il valore è **da verificare**: con un ingombro di 2 x 22 x 21 mm,
-protezione compresa, sarebbero circa 600 Wh/L, contro i 272 Wh/L della cella da 150 mAh prevista
-nel brief (4 x 17 x 30 mm). O lo spessore è maggiore di 2 mm, o la capacità reale è più bassa:
-in proporzione al volume, circa 70 mAh.
+La cella è dichiarata da 150 mAh, ma con 2 mm di spessore confermati sarebbero circa 600 Wh/L,
+contro i 272 Wh/L della cella da 150 mAh prevista nel brief (4 x 17 x 30 mm). La capacità reale è
+quindi probabilmente più bassa: in proporzione al volume, circa 70 mAh. Fino a una misura di
+scarica, i conti prudenti sono quelli della colonna da 70 mAh.
 
 | Caso | Corrente ipotizzata | Con 150 mAh | Con 70 mAh |
 |---|---|---|---|
