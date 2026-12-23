@@ -16,7 +16,9 @@ In seguito stimerà velocità e perdita di velocità nella serie (velocity-based
 
 **1. Dispositivo**
 
-- [ ] Stampa del telaio e prova d'incastro con scheda e batteria (non saldata)
+- [ ] Prova da banco di schermo e pulsanti: [collegamenti](firmware/README.md#prova_schermo)
+- [ ] Case v3 con schermo e due pulsanti
+- [ ] Stampa del telaio e prova d'incastro con tutti i pezzi (batteria non saldata)
 - [x] Firmware di debug: dati grezzi via BLE e attesa, provato via USB: [firmware/README.md](firmware/README.md)
 - [ ] Saldatura della batteria: solo con quel firmware già caricato, perché senza interruttore
       la scheda resta sempre alimentata

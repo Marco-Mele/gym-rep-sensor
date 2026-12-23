@@ -7,6 +7,9 @@ Pensato per una LiPo da 4 x 17 x 30 mm e un interruttore a slitta C&K OS102011MS
 
 ## v2
 
+> Non stampata: la v3 dovrà contenere anche schermo e pulsanti
+> ([decisione 002](../docs/decisioni/002-schermo-e-pulsanti.md)).
+
 Per una LiPo da **3 x 22 x 21 mm** e senza interruttore
 ([decisione 001](../docs/decisioni/001-niente-interruttore.md)).
 

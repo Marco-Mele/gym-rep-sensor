@@ -77,6 +77,40 @@ poi n volte `i16` gx, gy, gz, ax, ay, az.
 `strumenti/ricevi_ble.py` riceve i dati sul PC e li salva in CSV. La decodifica è verificata sui dati
 di queste prove; la parte di collegamento (libreria `bleak`) è ancora da provare.
 
+## prova_schermo
+
+Prova da banco dello schermo ST7789 240 x 240 a 7 pin e dei due pulsanti. **Solo via USB, senza batteria.**
+Fare i collegamenti con la USB scollegata.
+
+| Schermo | XIAO |
+|---|---|
+| GND | GND |
+| VCC | 3V3 (non 5V) |
+| SCL | D8 |
+| SDA | D10 |
+| RES | D0 |
+| DC | D1 |
+| BLK | D2 |
+
+| Pulsante | Un piedino | Piedino opposto in diagonale |
+|---|---|---|
+| 1 | D3 | GND |
+| 2 | D4 | GND |
+
+I piedini di questi pulsanti sono uniti a coppie: prendendone due in diagonale non si sbaglia.
+
+Si devono vedere rosso, verde e blu, poi una cornice bianca intera con due riquadri grigi che diventano
+verdi premendo i pulsanti. Dopo 15 s lo schermo si spegne e un pulsante lo riaccende.
+
+| Problema | Causa probabile |
+|---|---|
+| Schermo nero e spento | BLK, VCC o GND |
+| Schermo illuminato ma vuoto | SCL, SDA, DC o RES |
+| Colori sbagliati | Ordine o inversione dei colori: si corregge nel programma |
+| Cornice tagliata | Area del pannello spostata: si corregge nel programma |
+
+Stato: compila, da provare con i pezzi.
+
 ## Attenzione a P1.08 (alimentazione dell'IMU)
 
 P1.08 alimenta l'IMU e i pull-up del suo bus I2C. Con il pilotaggio standard di `pinMode(OUTPUT)`

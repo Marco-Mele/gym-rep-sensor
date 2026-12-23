@@ -1,6 +1,6 @@
 # 001 - Niente interruttore: il telefono sveglia il sensore
 
-**Stato:** proposta, da confermare misurando i consumi.
+**Stato:** aggiornata dalla [002](002-schermo-e-pulsanti.md), che aggiunge due pulsanti.
 
 ## Problema
 
