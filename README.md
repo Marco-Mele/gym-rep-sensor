@@ -13,7 +13,7 @@ In seguito stimerà velocità e perdita di velocità nella serie (velocity-based
 - [x] Brief e scelta dei componenti: [docs/progetto.md](docs/progetto.md)
 - [x] Case v1, poi v2 per la batteria definitiva: [cad/README.md](cad/README.md)
 - [ ] Stampa di prova del telaio
-- [ ] Primo test della scheda: lettura dell'IMU via USB (programma pronto: [firmware](firmware/README.md))
+- [x] Primo test della scheda: lettura dell'IMU via USB: [firmware/README.md](firmware/README.md)
 - [ ] Registrazione di serie reali e conteggio in Python
 - [ ] Firmware: conteggio a bordo, BLE, risparmio energetico
 - [ ] App per il telefono

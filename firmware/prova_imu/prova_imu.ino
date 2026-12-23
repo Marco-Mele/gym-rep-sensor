@@ -8,6 +8,7 @@
 // Scheda in Arduino IDE: "Seeed XIAO nRF52840 Sense" (pacchetto "Seeed nRF52 Boards").
 
 #include <Arduino.h>
+#include <Adafruit_TinyUSB.h>  // necessaria per usare Serial con questo pacchetto
 #include <Wire.h>
 
 #ifndef PIN_LSM6DS3TR_C_POWER
@@ -25,6 +26,25 @@ const uint8_t OUTX_L_G = 0x22;  // 6 byte giroscopio, poi 6 byte accelerometro
 
 const float G_PER_LSB = 0.244e-3f;   // fondo scala +-8 g
 const float DPS_PER_LSB = 35.0e-3f;  // fondo scala +-1000 gradi/s
+
+// L'IMU e i pull-up del suo bus sono alimentati dal pin P1.08. Il pilotaggio standard non
+// basta (provato sulla scheda: il pin resta a 0): serve quello ad alta corrente, H0H1.
+void accendiImu() {
+  pinMode(PIN_LSM6DS3TR_C_POWER, OUTPUT);
+  NRF_P1->PIN_CNF[8] = (GPIO_PIN_CNF_DIR_Output << GPIO_PIN_CNF_DIR_Pos)
+                     | (GPIO_PIN_CNF_INPUT_Disconnect << GPIO_PIN_CNF_INPUT_Pos)
+                     | (GPIO_PIN_CNF_DRIVE_H0H1 << GPIO_PIN_CNF_DRIVE_Pos);
+  digitalWrite(PIN_LSM6DS3TR_C_POWER, HIGH);
+  delay(50);
+}
+
+// A riposo SDA e SCL devono essere alte. Se non lo sono, Wire resterebbe bloccata per sempre.
+bool busLibero() {
+  pinMode(PIN_WIRE1_SDA, INPUT);
+  pinMode(PIN_WIRE1_SCL, INPUT);
+  delay(2);
+  return digitalRead(PIN_WIRE1_SDA) == HIGH && digitalRead(PIN_WIRE1_SCL) == HIGH;
+}
 
 bool scrivi(uint8_t reg, uint8_t valore) {
   Wire1.beginTransmission(IMU);
@@ -78,9 +98,8 @@ void setup() {
   Serial.begin(115200);
   while (!Serial) delay(10);  // aspetta l'apertura del monitor seriale
 
-  pinMode(PIN_LSM6DS3TR_C_POWER, OUTPUT);
-  digitalWrite(PIN_LSM6DS3TR_C_POWER, HIGH);
-  delay(50);
+  accendiImu();
+  if (!busLibero()) errore("bus I2C dell'IMU bloccato: IMU assente (scheda non Sense) o non alimentata");
   Wire1.begin();
   Wire1.setClock(400000);
 
