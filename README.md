@@ -12,11 +12,26 @@ In seguito stimerà velocità e perdita di velocità nella serie (velocity-based
 
 - [x] Brief e scelta dei componenti: [docs/progetto.md](docs/progetto.md)
 - [x] Case v1, poi v2 per la batteria definitiva: [cad/README.md](cad/README.md)
-- [ ] Stampa di prova del telaio
 - [x] Primo test della scheda: lettura dell'IMU via USB: [firmware/README.md](firmware/README.md)
-- [ ] Registrazione di serie reali e conteggio in Python
-- [ ] Firmware: conteggio a bordo, BLE, risparmio energetico
-- [ ] App per il telefono
+
+**1. Dispositivo**
+
+- [ ] Stampa del telaio e prova d'incastro con scheda e batteria (non saldata)
+- [ ] Firmware di debug: dati grezzi via BLE e attesa a basso consumo, provato via USB
+- [ ] Saldatura della batteria: solo con quel firmware già caricato, perché senza interruttore
+      la scheda resta sempre alimentata
+- [ ] Stampa finale e montaggio
+
+**2. Raccolta dati**
+
+- [ ] App di debug per Android: registra le serie con esercizio e ripetizioni reali
+- [ ] Registrazione di serie vere in palestra
+- [ ] Algoritmo di conteggio in Python, verificato su quelle serie
+
+**3. Versione finale**
+
+- [ ] Firmware: conteggio a bordo
+- [ ] App finale
 
 ## Licenza
 
