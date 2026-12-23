@@ -17,9 +17,10 @@ In seguito stimerà velocità e perdita di velocità nella serie (velocity-based
 **1. Dispositivo**
 
 - [ ] Stampa del telaio e prova d'incastro con scheda e batteria (non saldata)
-- [ ] Firmware di debug: dati grezzi via BLE e attesa a basso consumo, provato via USB
+- [x] Firmware di debug: dati grezzi via BLE e attesa, provato via USB: [firmware/README.md](firmware/README.md)
 - [ ] Saldatura della batteria: solo con quel firmware già caricato, perché senza interruttore
       la scheda resta sempre alimentata
+- [ ] Con la batteria: misura del consumo in attesa, prova di spegnimento e ricarica
 - [ ] Stampa finale e montaggio
 
 **2. Raccolta dati**

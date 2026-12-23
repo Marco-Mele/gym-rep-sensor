@@ -31,6 +31,52 @@ Se la porta non compare, premere due volte in fretta il reset per entrare nel bo
 Il conteggio deve quindi usare i tempi misurati, non i 104 Hz nominali, e togliere l'errore a riposo
 del giroscopio prima di integrare.
 
+## debug_ble
+
+Trasmette i dati grezzi dell'IMU via Bluetooth, per registrare le serie. Il sensore si chiama `RepSensor`.
+
+| Stato | Comportamento |
+|---|---|
+| Attesa | IMU spenta. Annuncio ogni 100 ms per 30 s, poi ogni 1022 ms |
+| Attivo | IMU accesa a 104 Hz nominali; un lampo blu ogni 10 s |
+| Spento | System OFF, dopo tre lampi rossi. Si riaccende collegando la USB o con il reset |
+
+Se resta collegato 5 minuti senza trasmettere, si scollega. Con la batteria sotto 3,3 V si spegne.
+Un watchdog da 10 s riavvia la scheda se il programma si blocca.
+
+### Protocollo
+
+UUID: `7a1eXXXX-5b0c-4f7e-9d3a-2c6b8e4f1a90`. Valori little-endian.
+
+| XXXX | Caratteristica | Contenuto |
+|---|---|---|
+| 0001 | Servizio | |
+| 0002 | Dati (notify) | Pacchetti di campioni |
+| 0003 | Comandi (write, 1 byte) | `0x00` ferma, `0x01` avvia, `0x02` spegni (ignorato con la USB collegata) |
+| 0004 | Stato (read, notify ogni 10 s) | `u8` versione, `u8` attivo, `u8` errore, `u8` USB, `u16` batteria in mV |
+
+Pacchetto dati: `u16` sequenza, `u8` n campioni, `u8` riservato, `u32` tempo in ms del primo campione,
+poi n volte `i16` gx, gy, gz, ax, ay, az.
+
+- Accelerazione: 0,000244 g per unità (±8 g). Giroscopio: 0,035 gradi/s per unità (±1000 gradi/s).
+- La sequenza riparte da 0 a ogni avvio: un salto indica pacchetti persi.
+- Con MTU 247 ogni pacchetto ha 10 campioni. Con l'MTU minimo (23) ne ha 1: l'app deve chiedere 247.
+- Errori: 1 = IMU assente, 2 = lettura IMU fallita, 3 = spegnimento rifiutato perché la USB è collegata.
+- Il collegamento non è protetto: chiunque sia nei paraggi può leggere i dati o spegnere il sensore.
+  Accettabile per il debug, da rivedere nella versione finale.
+
+### Prove del 23/12/2026 (scheda su USB, senza batteria, PC a breve distanza)
+
+| Prova | Esito |
+|---|---|
+| Due registrazioni consecutive da 22 s | 0 pacchetti persi, 107,5 Hz, un pacchetto ogni 91-94 ms |
+| Avvio, arresto e nuovo collegamento | Funzionano |
+| Spegnimento con USB collegata | Rifiutato con errore 3, come previsto |
+| Consumo in attesa, spegnimento reale, soglia di batteria scarica | **Da provare con la batteria** |
+
+`strumenti/ricevi_ble.py` riceve i dati sul PC e li salva in CSV. La decodifica è verificata sui dati
+di queste prove; la parte di collegamento (libreria `bleak`) è ancora da provare.
+
 ## Attenzione a P1.08 (alimentazione dell'IMU)
 
 P1.08 alimenta l'IMU e i pull-up del suo bus I2C. Con il pilotaggio standard di `pinMode(OUTPUT)`
